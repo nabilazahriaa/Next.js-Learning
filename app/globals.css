@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #ecebe6;
+  --color-canvas: #FBF9CA;
   --color-ink: #141414;
   --color-accent: #f26a3d;
+  --color-primary: #7B9268;
+  --color-light: #9CB687;
+  --color-hell: #F2F098;
+  --font-outfit: var(--font-outfit);
 }
 
 @media (prefers-color-scheme: dark) {

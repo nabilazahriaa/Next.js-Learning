@@ -32,6 +32,12 @@ export default async function ProductDetailPage({
                         {product.stock > 0 ? `Stok: ${product.stock}` : "Out Of Stock" }
                     </p>
                 </div>
+
+                <button 
+                    disabled
+                    className="mt-6 w-full rounded-full bg-ink px-6 py-3 text-sm text-white disabled:cursor-not-allowed disabled:opacity-40">
+                    Beli (segera hadir)
+                </button>
             </div>
         </div>
     );
