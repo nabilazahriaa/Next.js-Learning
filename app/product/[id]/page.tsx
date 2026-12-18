@@ -13,8 +13,7 @@ export default async function ProductDetailPage({
 
     return(
         <div>
-            <Link href="/product
-            " className="text-sm text-stone-500 hover:text-ink">
+            <Link href="/product" className="text-sm text-stone-500 hover:text-ink">
                 Kembali
             </Link>
 

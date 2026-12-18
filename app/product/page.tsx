@@ -1,11 +1,16 @@
 import { getProducts } from "@/lib/product";
 import ProductCard from "@/component/product/ProductCard";
 import Button from "@/component/product/Button1";
+import SearchInput from "@/component/fitur/SearchInput";
 
-export default async function productPage() {
-    const products = await getProducts();
-
-    console.log(products.length, products);
+export default async function productPage({
+    searchParams, 
+}: { 
+    searchParams: Promise<{q?: string | string[] }>;
+}) {
+    const { q } = await searchParams;
+    const keyword = typeof q === "string" ? q : q?.[0] ?? "";
+    const products = await getProducts(keyword);
 
     return(
         <div>
@@ -20,11 +25,11 @@ export default async function productPage() {
                     <path d="m20 20-3.5-3.5" />
                 </svg>
 
-                <input
-                    type="search"
-                    placeholder="Cari produk..."
-                    className="w-full rounded-full border border-ink/20 bg-white py-2 pl-11 pr-5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
-                />
+                <div className="mt-6">
+                    <SearchInput />
+                </div>
+
+
             </div>
 
             <div className="flex-col mb-15 justify-start">
