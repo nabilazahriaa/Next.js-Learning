@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Button from "@/component/product/Button1";
 import ProductCard from "@/component/product/ProductCard";
-import { getProducts } from "@/lib/product";
+import { getProducts, PRODUCT_CATEGORIES } from "@/lib/product";
 
 export default async function Landing() {
   const products = await getProducts();
+  const featuredProducts = products.slice(0, 5);
 
   const values = [
       { id: 1, title: "Apa itu TokoKu?", text: "Katalog yang menyediakan berbagai produk kecantikan dengan beragam kategori." },
@@ -47,13 +48,11 @@ export default async function Landing() {
         <h1 className="text-3xl font-bold text-ink font-['Outfit']">Cari berdasarkan Kategori</h1>
 
         <div className="inline-flex gap-4">
-          <Button>Face</Button>
-          <Button>Eye</Button>
-          <Button>Lip</Button>
-          <Button>Eyebrow</Button>
-          <Button>Cheeks</Button>
-          <Button>Hair</Button>
-          <Button>Body</Button>
+          {Object.entries(PRODUCT_CATEGORIES).map(([key, value]) => (
+            <Button key={key} href={`/product?category=${key}`}>
+              {value.label}
+            </Button>
+          ))}
         </div>
       </div>
 
@@ -63,7 +62,7 @@ export default async function Landing() {
         <h1 className="text-3xl font-bold text-ink font-['Outfit']">Produk Pilihan Minggu Ini</h1><br />
 
         <div className="flex flex-wrap gap-4">
-            {products.map((p) => (
+            {featuredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
             ))}
         </div>

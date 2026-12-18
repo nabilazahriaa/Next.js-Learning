@@ -1,6 +1,6 @@
 import axios from "axios";
 
 export const api = axios.create ({
-    baseURL: "https://dummyjson.com",
-    timeout: 50000,
+    baseURL: "https://makeup-api.herokuapp.com/api/v1",
+    timeout: 10000,
 });

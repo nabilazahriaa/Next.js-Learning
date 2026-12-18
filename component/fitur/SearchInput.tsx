@@ -2,7 +2,7 @@
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 
-export default function searchInput() {
+export default function SearchInput() {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const { replace } = useRouter();

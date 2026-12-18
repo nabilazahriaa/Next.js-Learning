@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 
 type ButtonProps = {
     children: ReactNode;
+    href?: string;
 };
 
-export default function Button({ children }: ButtonProps) {
+export default function Button({ children, href = "#" }: ButtonProps) {
     return(
         <Link 
-            href="#" 
+            href={href}
             className="
                 inline-flex 
                 justify-center 

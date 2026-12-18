@@ -3,8 +3,8 @@ export type Product = {
     title: string;
     description: string;
     category: string;
-    price: number;
-    stock: number;
+    price: number | null;
+    stock?: number;
     brand?: string;
-    thumbnail: string;
+    thumbnail: string | null;
 }

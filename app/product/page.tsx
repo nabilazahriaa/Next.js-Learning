@@ -1,4 +1,4 @@
-import { getProducts } from "@/lib/product";
+import { getProducts, PRODUCT_CATEGORIES } from "@/lib/product";
 import ProductCard from "@/component/product/ProductCard";
 import Button from "@/component/product/Button1";
 import SearchInput from "@/component/fitur/SearchInput";
@@ -6,11 +6,19 @@ import SearchInput from "@/component/fitur/SearchInput";
 export default async function productPage({
     searchParams, 
 }: { 
-    searchParams: Promise<{q?: string | string[] }>;
+    searchParams: Promise<{q?: string | string[]; category?: string | string[] }>;
 }) {
-    const { q } = await searchParams;
+    const { q, category } = await searchParams;
     const keyword = typeof q === "string" ? q : q?.[0] ?? "";
-    const products = await getProducts(keyword);
+    const selectedCategory = typeof category === "string" ? category : "";
+    const products = await getProducts(keyword, selectedCategory);
+    const categoryHref = (value: string) => {
+        const params = new URLSearchParams();
+        if (keyword) params.set("q", keyword);
+        if (value) params.set("category", value);
+        const query = params.toString();
+        return query ? `/product?${query}` : "/product";
+    };
 
     return(
         <div>
@@ -36,13 +44,12 @@ export default async function productPage({
                 <h1 className="text-3xl font-bold text-ink font-['Outfit']">Cari berdasarkan Kategori</h1>
 
                 <div className="inline-flex gap-4">
-                <Button>Face</Button>
-                <Button>Eye</Button>
-                <Button>Lip</Button>
-                <Button>Eyebrow</Button>
-                <Button>Cheeks</Button>
-                <Button>Hair</Button>
-                <Button>Body</Button>
+                <Button href={categoryHref("")}>Semua</Button>
+                {Object.entries(PRODUCT_CATEGORIES).map(([key, value]) => (
+                    <Button key={key} href={categoryHref(key)}>
+                        {value.label}
+                    </Button>
+                ))}
                 </div>
             </div>
 
